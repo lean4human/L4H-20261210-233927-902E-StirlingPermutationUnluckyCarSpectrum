@@ -9,5 +9,40 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-233927-902E-StirlingPermutationUnluckyCarSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every positive integer $n$ and every integer $i$ with $n\\le i\\le 2n-1$, there is a Stirling permutation $w\\in Q_n$ for which $\\operatorname{dis}(w)$ has exactly $i$ nonzero entries? Equivalently, can each such $i$ occur as the number of unlucky cars?",
+          "title": "The unlucky-car spectrum of Stirling permutations",
+          "value": "This asks whether the known lower and upper bounds leave any gaps in the attainable numbers of unlucky cars. An affirmative answer guarantees that every intermediate lucky-car count occurs."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$ 和每个满足 $n\\le i\\le 2n-1$ 的整数 $i$，是否都存在一个斯特林排列 $w\\in Q_n$，使 $\\operatorname{dis}(w)$ 恰有 $i$ 个非零项？等价地，每个这样的 $i$ 能否成为不幸运车辆的数目？",
+          "title": "斯特林排列中不幸运车辆数的取值范围",
+          "value": "本题询问在已知上下界之间，不幸运车辆数的可取值是否有缺口。肯定答案也保证每个中间的幸运车辆数均可实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Laura Colmenarejo",
+          "Aleyah Dawkins",
+          "Jennifer Elder",
+          "Pamela E. Harris",
+          "Kimberly J. Harry",
+          "Selvi Kara",
+          "Dorian Smith",
+          "Bridget Eileen Tenner"
+        ],
+        "locator": "arXiv:2403.03280v1, Section 6, Problem 3, p. 14. Journal numbering in the fixed dossier: Problem 48.",
+        "path": "README.md",
+        "prior_credit": "Colmenarejo and coauthors posed the question and established the bounds and the existence of both endpoints in the source paper. The fixed Trureturing proof gives a construction realizing every allowed count.",
+        "revision": "431f4233579eabbf7b5e0cc67306ee38a80c3472",
+        "sha256": "a6482f8558cfbdf86cf8eb34434a203edc64120001d2f07788cc4e6534608bdc"
+      },
+      "state": "preparing",
+      "target_digest": "3882bdb289a3ba2431788e6b343ffa947c04d4f60715f9c5736f460957b10d6a"
+    }
+  }
 }
