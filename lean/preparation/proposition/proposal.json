@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that for every positive integer $n$ and every integer $i$ with $n\\le i\\le 2n-1$, there is a Stirling permutation $w\\in Q_n$ for which $\\operatorname{dis}(w)$ has exactly $i$ nonzero entries? Equivalently, can each such $i$ occur as the number of unlucky cars?",
+      "id": "order-count-and-existence",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n → ∀ i : ℕ, n ≤ i → i ≤ 2 * n - 1 →\n    ∃ w : List ℕ, IsStirling n w ∧ displaced w = i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Stirling permutation of order $n$ is a word $w=w(1)\\cdots w(2n)$ containing each of $1,\\ldots,n$ exactly twice, with every entry between the two copies of any value $v$ strictly greater than $v$. Write $Q_n$ for the set of these words.",
+      "id": "stirling-word",
+      "lean_fragment": "  let IsStirling (n : ℕ) (w : List ℕ) : Prop :=\n    w.length = 2 * n ∧\n    (∀ v : ℕ, w.count v = if 1 ≤ v ∧ v ≤ n then 2 else 0) ∧\n    ∀ v u : ℕ, u ≤ v → ¬ List.Sublist [v, u, v] w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read $w$ as the preference list of $2n$ cars entering an initially empty one-way street with spots $1,\\ldots,2n$. In order, car $r$ takes the first free spot $p(r)$ at or after its preference $w(r)$. Every Stirling permutation is a parking function, so every car parks.",
+      "id": "parking-rule",
+      "lean_fragment": "  let rec freeFrom : ℕ → List ℕ → ℕ → ℕ\n    | 0, _, s => s\n    | (f + 1), occ, s => if s ∈ occ then freeFrom f occ (s + 1) else s\n  let occBound (occ : List ℕ) (p : ℕ) : ℕ := occ.foldr max p\n  let firstFree (occ : List ℕ) (p : ℕ) : ℕ := freeFrom (occBound occ p + 1) occ p\n  let rec parkAux : List ℕ → List ℕ → List ℕ\n    | [], _ => []\n    | (p :: ps), occ => firstFree occ p :: parkAux ps (firstFree occ p :: occ)\n  let spots (w : List ℕ) : List ℕ := parkAux w []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its displacement is $d(r)=p(r)-w(r)$, and $\\operatorname{dis}(w)=(d(1),\\ldots,d(2n))$.",
+      "id": "displacement-vector",
+      "lean_fragment": "  let dis (w : List ℕ) : List ℕ := List.zipWith (fun s p => s - p) (spots w) w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Car $r$ is unlucky exactly when $d(r)>0$.",
+      "id": "unlucky-count",
+      "lean_fragment": "  let displaced (w : List ℕ) : ℕ := (dis w).countP (fun d => d != 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-431f4233579eabbf7b5e0cc67306ee38a80c3472",
+  "reading": {
+    "en": {
+      "contribution": "The fixed proposition asks for a Stirling permutation realizing each allowed number of unlucky cars. The later Trureturing theorem constructs a witness for every permitted order and count.",
+      "credit": "Laura Colmenarejo, Aleyah Dawkins, Jennifer Elder, Pamela E. Harris, Kimberly J. Harry, Selvi Kara, Dorian Smith, and Bridget Eileen Tenner posed the question, established the bounds, and realized both endpoints. Trureturing later supplied the construction for the full range.",
+      "motivation": "The source establishes the smallest and largest possible numbers of unlucky cars. This question asks whether every integer between those extremes occurs among Stirling permutations of each positive order.",
+      "statement": "Is it true that for every positive integer $n$ and every integer $i$ with $n\\le i\\le 2n-1$, there is a Stirling permutation $w\\in Q_n$ for which $\\operatorname{dis}(w)$ has exactly $i$ nonzero entries? Equivalently, can each such $i$ occur as the number of unlucky cars?",
+      "title": "The unlucky-car spectrum of Stirling permutations"
+    },
+    "zh": {
+      "contribution": "冻结的命题要求对每个允许的不幸运车辆数给出一个斯特林排列。Trureturing 后续定理为每个允许的阶数和车辆数构造了见证。",
+      "credit": "Laura Colmenarejo、Aleyah Dawkins、Jennifer Elder、Pamela E. Harris、Kimberly J. Harry、Selvi Kara、Dorian Smith 和 Bridget Eileen Tenner 提出原问题并给出了上下界及两个端点的实现。Trureturing 后续给出了覆盖整个区间的构造。",
+      "motivation": "原论文确定了不幸运车辆数的最小值与最大值。本题询问，对每个正整数阶数，上下界之间的每个整数能否由某个斯特林排列实现。",
+      "statement": "对每个正整数 $n$ 和每个满足 $n\\le i\\le 2n-1$ 的整数 $i$，是否都存在一个斯特林排列 $w\\in Q_n$，使 $\\operatorname{dis}(w)$ 恰有 $i$ 个非零项？等价地，每个这样的 $i$ 能否成为不幸运车辆的数目？",
+      "title": "斯特林排列中不幸运车辆数的取值范围"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-233927-902E-StirlingPermutationUnluckyCarSpectrum",
+  "review_scope": {
+    "boundary_cases": "Both endpoint inequalities are weak. At order one they coincide at one. The word with two copies of one yields displacements zero and one. The original paper supplies the two endpoint counts in general.",
+    "correspondence": {
+      "conclusion": "For each allowed order and count there is a Stirling word whose displacement vector has exactly that many nonzero entries, equivalently that many unlucky cars.",
+      "correspondence": "The Lean list predicate enforces exactly two copies of each allowed value and bans every nonlarger intervening letter. The parking recursion visits the first free spot, and the final predicate counts the nonzero actual-minus-preferred differences.",
+      "definitions": "Definitions 1.1, 1.4, 5.1 and 5.4 specify the repeated-letter word, the parking order, the spot difference and the displacement vector. Definition 1.2 and the text after Definition 5.1 identify unlucky cars.",
+      "hypotheses": "The order is a positive integer. The requested integer count is at least the order and at most twice the order minus one. Those inequalities force it into the natural numbers.",
+      "reviewer": "site-review-s_YF0BvsYOJTfD_SKENNBDxyEt9fgkXsfK4G8xnITOs",
+      "scope": "The target fixes the affirmative proposition of Problem 3. The original authors gave the universal bounds and both endpoints. The later pinned Trureturing theorem supplies all allowed counts.",
+      "source_statement": "Section 6, Problem 3 on printed page 14 of arXiv version one asks whether every count in the inclusive interval supplied by Corollary 5.6 occurs as the number of nonzero displacement entries."
+    },
+    "dependencies": "The target imports Mathlib list counting and list nodup modules and defines the parking and word predicates locally. Section 1 of the source proves that every Stirling word parks in the finite street, which justifies using the same search on the natural numbers.",
+    "domains": "Orders and counts are represented by natural numbers, and words are finite natural-number lists with an exact positive alphabet and multiplicities. Parking indices are positive because preferences are positive and the search only moves forward.",
+    "nonvacuity": "The interval includes its lower endpoint for every positive order. Source Corollary 5.10 supplies a word attaining that endpoint, and Theorem 2.9 supplies words attaining the upper endpoint.",
+    "preparer": "site-publication-431f4233579eabbf7b5e0cc67306ee38a80c3472",
+    "reviewer": "site-review-s_YF0BvsYOJTfD_SKENNBDxyEt9fgkXsfK4G8xnITOs",
+    "source_sha256": "a6482f8558cfbdf86cf8eb34434a203edc64120001d2f07788cc4e6534608bdc",
+    "target_digest": "3882bdb289a3ba2431788e6b343ffa947c04d4f60715f9c5736f460957b10d6a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laura Colmenarejo",
+      "Aleyah Dawkins",
+      "Jennifer Elder",
+      "Pamela E. Harris",
+      "Kimberly J. Harry",
+      "Selvi Kara",
+      "Dorian Smith",
+      "Bridget Eileen Tenner"
+    ],
+    "locator": "arXiv:2403.03280v1, Section 6, Problem 3, p. 14. Journal numbering in the fixed dossier: Problem 48.",
+    "path": "README.md",
+    "prior_credit": "Colmenarejo and coauthors posed the question and established the bounds and the existence of both endpoints in the source paper. The fixed Trureturing proof gives a construction realizing every allowed count.",
+    "revision": "431f4233579eabbf7b5e0cc67306ee38a80c3472",
+    "sha256": "a6482f8558cfbdf86cf8eb34434a203edc64120001d2f07788cc4e6534608bdc"
+  },
+  "source_digest": "a6482f8558cfbdf86cf8eb34434a203edc64120001d2f07788cc4e6534608bdc",
+  "sources": {
+    "README.md": {
+      "sha256": "a6482f8558cfbdf86cf8eb34434a203edc64120001d2f07788cc4e6534608bdc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Count\nimport Mathlib.Data.List.Nodup\n\ndef wishpool_target_prop : Prop :=\n  let rec freeFrom : ℕ → List ℕ → ℕ → ℕ\n    | 0, _, s => s\n    | (f + 1), occ, s => if s ∈ occ then freeFrom f occ (s + 1) else s\n  let occBound (occ : List ℕ) (p : ℕ) : ℕ := occ.foldr max p\n  let firstFree (occ : List ℕ) (p : ℕ) : ℕ := freeFrom (occBound occ p + 1) occ p\n  let rec parkAux : List ℕ → List ℕ → List ℕ\n    | [], _ => []\n    | (p :: ps), occ => firstFree occ p :: parkAux ps (firstFree occ p :: occ)\n  let spots (w : List ℕ) : List ℕ := parkAux w []\n  let dis (w : List ℕ) : List ℕ := List.zipWith (fun s p => s - p) (spots w) w\n  let displaced (w : List ℕ) : ℕ := (dis w).countP (fun d => d != 0)\n  let IsStirling (n : ℕ) (w : List ℕ) : Prop :=\n    w.length = 2 * n ∧\n    (∀ v : ℕ, w.count v = if 1 ≤ v ∧ v ≤ n then 2 else 0) ∧\n    ∀ v u : ℕ, u ≤ v → ¬ List.Sublist [v, u, v] w\n  ∀ n : ℕ, 1 ≤ n → ∀ i : ℕ, n ≤ i → i ≤ 2 * n - 1 →\n    ∃ w : List ℕ, IsStirling n w ∧ displaced w = i\n",
+    "state": "preparing",
+    "target_digest": "3882bdb289a3ba2431788e6b343ffa947c04d4f60715f9c5736f460957b10d6a"
+  },
+  "target_id": "proposition"
+}

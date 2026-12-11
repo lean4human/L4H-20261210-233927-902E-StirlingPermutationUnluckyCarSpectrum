@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoints are included. At order one the two bounds coincide and the single possible count is one. Subtraction in the upper bound agrees with integer subtraction for positive orders.",
+      "clause": "order-count-and-existence",
+      "conclusion": "The witness must satisfy the entire Stirling predicate and its displaced count must equal the requested count exactly.",
+      "definitions": "Membership in the source set of Stirling permutations is the local IsStirling predicate. The nonzero-entry statistic is the local displaced function.",
+      "dependencies": "The existential predicate uses the local word definition and the zero test on a parking displacement vector. The all-count proof is downstream of the source statement.",
+      "hypotheses": "The guard on the order is one or more, and the count is at least the order and at most twice the order minus one. Restricting the count to naturals is equivalent on this interval.",
+      "nonvacuity": "Every positive order has an eligible count because the lower endpoint is at most the upper endpoint. The paper realizes each endpoint for all positive orders.",
+      "quantifiers": "Lean takes every positive natural order, then every count satisfying the inclusive bounds, then an existential word that may depend on both inputs.",
+      "scope_and_credit": "Problem 3 from the eight paper authors asks this existence question. The pinned Trureturing result proves its affirmative direction for the entire interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adjacent equal copies have no intervening letters. The same sublist criterion applies when the outer copies are separated or the order is one.",
+      "clause": "stirling-word",
+      "conclusion": "The resulting finite word has twice the order in entries, and every letter between two equal copies is strictly greater than their value.",
+      "definitions": "List sublist means an ordered subsequence. Using two outer copies of the same value detects any intervening value at most the outer value, exactly the forbidden pattern in Definition 1.4.",
+      "dependencies": "The Lean encoding uses list length, list count and ordered sublist on natural numbers. It does not assert that every candidate witness has adjacent copies.",
+      "hypotheses": "Each value from one through the order occurs twice and every other natural value has count zero. Thus zero and values beyond the order cannot occur.",
+      "nonvacuity": "The word consisting of adjacent equal pairs uses the required multiplicities and has no intervening letters between equal copies, so the word predicate is inhabited.",
+      "quantifiers": "The length and multiplicity conditions concern every candidate word at its given order. The sublist ban ranges over every outer letter value and every candidate intervening value.",
+      "scope_and_credit": "This is Definition 1.4 of the original paper. The adjacent-pair pattern in the later proof is a witness choice and adds no restriction to the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A free preferred spot is taken immediately. With the maximum of the preference and the occupied spots as a bound, its successor is certainly free, and the given fuel lets the search reach it.",
+      "clause": "parking-rule",
+      "conclusion": "On a Stirling word the natural-number search parks each car in the same spot as the finite-street procedure in the paper.",
+      "definitions": "The search starts at the preferred spot and skips occupied spots until reaching the first free one. The accumulator begins empty and is updated by the spot just taken.",
+      "dependencies": "The Lean functions freeFrom, occBound, firstFree, parkAux and spots implement Definition 1.1. The containment in the finite street follows from the source's page-three argument using the parking-function criterion.",
+      "hypotheses": "For a Stirling word the sorted list has each positive value twice, as in the paper's parking-function argument. All cars therefore fit in the street of twice the order.",
+      "nonvacuity": "The first car starts in an empty street, and the source shows the full parking process succeeds for every Stirling word. Success is not an extra witness hypothesis.",
+      "quantifiers": "The procedure processes every position in the preference list in arrival order. Each step passes only the spots already occupied by earlier cars.",
+      "scope_and_credit": "The rule and the observation that these words are parking functions are from the original paper. The Lean recursion is its local representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an unchanged preference the difference is zero. With a later actual spot it is positive, so truncated natural subtraction agrees with the intended nonnegative difference.",
+      "clause": "displacement-vector",
+      "conclusion": "The Lean list has twice the order in entries and records the displacement of each car in arrival order.",
+      "definitions": "The vector is the sequence of actual spots minus preferred spots. The ordered zip with subtraction carries out the car-by-car difference of Definitions 5.1 and 5.4.",
+      "dependencies": "The zip uses the spots list from the empty-street recursion and the original preference list. Their lengths agree by the per-car step of parkAux.",
+      "hypotheses": "The parking recursion supplies one spot per preference and moves only forward. Each actual spot is therefore at least the corresponding preferred spot.",
+      "nonvacuity": "Every valid order has at least one word, and the parking property ensures its vector is defined on all positions.",
+      "quantifiers": "For each Stirling preference word, pair each occupied spot with the preference of the same arriving car in the same list order.",
+      "scope_and_credit": "The source defines an ordered displacement vector. Neither the frozen statement nor the pinned result identifies it with the scalar total displacement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first displacement is zero since the street starts empty. If a car passes its preferred spot, even a displacement of one is counted.",
+      "clause": "unlucky-count",
+      "conclusion": "The list count of nonzero values is exactly the number of unlucky cars. Comparing it with the requested count states precisely the equivalence in Problem 3.",
+      "definitions": "A car is unlucky when it parks beyond its preferred spot. Because all differences are nonnegative, positive displacement is equivalent to nonzero displacement.",
+      "dependencies": "The Lean countP test on the locally computed vector uses the positivity equivalence stated after Definition 5.1 and the car-ordered vector of Definition 5.4.",
+      "hypotheses": "The no-backtracking parking rule ensures the actual spot is never below the preferred one, and every valid word parks.",
+      "nonvacuity": "At order one, the two cars with preference one occupy spots one and two. Their displacements are zero and one, so the nonzero count is meaningful.",
+      "quantifiers": "Test each car's displacement and count every position at which the test is true, including repeated positive displacement values.",
+      "scope_and_credit": "The equivalence is stated by the original authors. It concerns the count of nonzero entries, with no restriction on their individual values.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1d2e02964c5bb39d8038fdec093fa4659a82dcc997828d646a787e6c232ef1d4",
+  "repository": "lean4human/L4H-20261210-233927-902E-StirlingPermutationUnluckyCarSpectrum",
+  "reviewer_operation": "site-review-s_YF0BvsYOJTfD_SKENNBDxyEt9fgkXsfK4G8xnITOs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement preserves the entire independently posed Problem 3 of arXiv version one, printed page 14, including both inclusive endpoints and its equivalent unlucky-car formulation. The clauses cover positive orders, all allowed counts, the existential Stirling word, the complete multiplicity and separation rules, deterministic parking, and exact nonzero counting. The source bounds and endpoint results supply context. The independently stated existence question includes the intermediate counts, which the later pinned Trureturing result proves.",
+  "source_digest": "a6482f8558cfbdf86cf8eb34434a203edc64120001d2f07788cc4e6534608bdc",
+  "target_id": "proposition"
+}

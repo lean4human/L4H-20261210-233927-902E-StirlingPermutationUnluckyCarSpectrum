@@ -24,6 +24,30 @@
           "value": "本题询问在已知上下界之间，不幸运车辆数的可取值是否有缺口。肯定答案也保证每个中间的幸运车辆数均可实现。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoint inequalities are weak. At order one they coincide at one. The word with two copies of one yields displacements zero and one. The original paper supplies the two endpoint counts in general.",
+        "correspondence": {
+          "conclusion": "For each allowed order and count there is a Stirling word whose displacement vector has exactly that many nonzero entries, equivalently that many unlucky cars.",
+          "correspondence": "The Lean list predicate enforces exactly two copies of each allowed value and bans every nonlarger intervening letter. The parking recursion visits the first free spot, and the final predicate counts the nonzero actual-minus-preferred differences.",
+          "definitions": "Definitions 1.1, 1.4, 5.1 and 5.4 specify the repeated-letter word, the parking order, the spot difference and the displacement vector. Definition 1.2 and the text after Definition 5.1 identify unlucky cars.",
+          "hypotheses": "The order is a positive integer. The requested integer count is at least the order and at most twice the order minus one. Those inequalities force it into the natural numbers.",
+          "reviewer": "site-review-s_YF0BvsYOJTfD_SKENNBDxyEt9fgkXsfK4G8xnITOs",
+          "scope": "The target fixes the affirmative proposition of Problem 3. The original authors gave the universal bounds and both endpoints. The later pinned Trureturing theorem supplies all allowed counts.",
+          "source_statement": "Section 6, Problem 3 on printed page 14 of arXiv version one asks whether every count in the inclusive interval supplied by Corollary 5.6 occurs as the number of nonzero displacement entries."
+        },
+        "dependencies": "The target imports Mathlib list counting and list nodup modules and defines the parking and word predicates locally. Section 1 of the source proves that every Stirling word parks in the finite street, which justifies using the same search on the natural numbers.",
+        "domains": "Orders and counts are represented by natural numbers, and words are finite natural-number lists with an exact positive alphabet and multiplicities. Parking indices are positive because preferences are positive and the search only moves forward.",
+        "evidence": {
+          "audit_sha256": "c0fd9a4e07ee9db7815b4bb9a7a2b79c318e3f0071f3e64cf78642bac965196d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1d2e02964c5bb39d8038fdec093fa4659a82dcc997828d646a787e6c232ef1d4"
+        },
+        "nonvacuity": "The interval includes its lower endpoint for every positive order. Source Corollary 5.10 supplies a word attaining that endpoint, and Theorem 2.9 supplies words attaining the upper endpoint.",
+        "preparer": "site-publication-431f4233579eabbf7b5e0cc67306ee38a80c3472",
+        "reviewer": "site-review-s_YF0BvsYOJTfD_SKENNBDxyEt9fgkXsfK4G8xnITOs",
+        "source_sha256": "a6482f8558cfbdf86cf8eb34434a203edc64120001d2f07788cc4e6534608bdc",
+        "target_digest": "3882bdb289a3ba2431788e6b343ffa947c04d4f60715f9c5736f460957b10d6a"
+      },
       "source": {
         "authors": [
           "Laura Colmenarejo",
@@ -41,7 +65,7 @@
         "revision": "431f4233579eabbf7b5e0cc67306ee38a80c3472",
         "sha256": "a6482f8558cfbdf86cf8eb34434a203edc64120001d2f07788cc4e6534608bdc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3882bdb289a3ba2431788e6b343ffa947c04d4f60715f9c5736f460957b10d6a"
     }
   }
